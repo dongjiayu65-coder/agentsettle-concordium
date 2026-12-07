@@ -12,6 +12,40 @@ identity leg check out. An agent without a valid badge is refused before any
 payment is attempted: paying is easy; proving you should be paid is the
 product.
 
+## Verify it yourself in 60 seconds
+
+Everything below is live on Concordium testnet — no trust in this README
+required.
+
+1. **Both agents are registered and Active.** Open the registry entries for
+   the buyer, [token 1918](https://agent-registry-indexer.concordium.com/agents/1918),
+   and the seller, [token 1919](https://agent-registry-indexer.concordium.com/agents/1919).
+   *Expect:* status **Active** for both; owner
+   `4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM` (buyer) and
+   `3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah` (seller).
+2. **The settlement really happened.** Open the
+   [settlement transaction](https://testnet.ccdscan.io/transaction/6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16)
+   on CCDScan. *Expect:* **Finalized**, a **0.90 EUDemo** transfer from buyer
+   to seller, submitted as a **sponsored** transaction (the agents spent
+   0 CCD on energy).
+3. **Re-run the badge check yourself.** Clone this repo and run the same
+   trustless check the agents run on each other (read-only; Node 20+):
+
+   ```bash
+   npm install
+   node -e "import('./app/registry.mjs').then(async m => { for (const a of ['4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM','3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah']) { const r = await m.checkBadge(a); console.log(a.slice(0,8), 'token', r.tokenId, 'ok=' + r.ok, '|', r.reason); } })"
+   ```
+
+   *Expect:* two lines, `token 1918 ok=true` and `token 1919 ok=true` — each
+   Agent Card is fetched live from its on-chain `agent_uri` and its SHA-256
+   equals the on-chain `metadata_hash`.
+4. **The refused agent never settled.** Paste the unregistered payer
+   `4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV` into the search box
+   on [testnet.ccdscan.io](https://testnet.ccdscan.io). *Expect:* no EUDemo
+   settlement involving this account; it was refused at the badge gate
+   (POLICY) before any payment was built. The recorded before/after balance
+   and nonce in `scripts/out/untrusted-run.json` are identical.
+
 ## Live on testnet (verified 2026-12-07)
 
 | | |
@@ -24,7 +58,8 @@ product.
 | Negative run | Unregistered funded account with a valid signature → **POLICY** refusal before any facilitator call; no settlement, no delivery, balances unchanged |
 
 Full traces: `scripts/out/trusted-run.json`, `scripts/out/untrusted-run.json`.
-Demo page: `demo/index.html` (regenerate with `node demo/generate.mjs`).
+Demo page: **live at https://dongjiayu65-coder.github.io/agentsettle-concordium/**
+(source `demo/index.html`, regenerate with `node demo/generate.mjs`).
 
 ## How it works
 
