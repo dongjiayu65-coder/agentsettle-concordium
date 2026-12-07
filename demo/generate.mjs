@@ -33,7 +33,7 @@ const ccd = (micro) => {
   return `${whole}.${frac} CCD`;
 };
 const txLink = (h) => `https://testnet.ccdscan.io/transaction/${h}`;
-const idxLink = (id) => `https://agent-registry-indexer.concordium.com/agents/${id}`;
+const idxLink = (id) => `https://agent-registry-indexer.concordium.com/agents/${id}?network=testnet`;
 const txA = (h) => `<a href="${txLink(h)}"><code>${esc(h)}</code></a>`;
 
 // --- negotiation lines, reformatted from raw trace (amounts in trace are
