@@ -1,0 +1,30 @@
+{
+  "buyer": {
+    "cred": 0,
+    "owner": "4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM",
+    "tokenId": "1918",
+    "badge": "JyP9WGLc5rCwmD3EQMjZ5",
+    "badgeCaip19": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9WGLc5rCwmD3EQMjZ5",
+    "agentUri": "https://raw.githubusercontent.com/dongjiayu65-coder/agentsettle-concordium/main/cards/buyer-agent.json",
+    "registerTx": "f4b37019592c8e161b12ecde0e516c1cd2119c69d21efac77e62979329ffd0c3",
+    "pass1CardSha256": "9150f008dff334e5ddd625d357172f7bb7c34f90861f2c36cead1a942ac0d31c",
+    "pass": 2,
+    "setAgentUriTx": "3d063d543551700b8cc9ae555c13d92af607fa6e9644e62858ab0f96e5cae777",
+    "cardFile": "cards/buyer-agent.json",
+    "cardSha256": "0c72240eed3dbc6d3239249d2befbc44abb66986d63d79eebd225af2a86f92a4"
+  },
+  "seller": {
+    "cred": 1,
+    "owner": "3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah",
+    "tokenId": "1919",
+    "badge": "JyP9WHS61shsbLGvdcUtS",
+    "badgeCaip19": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9WHS61shsbLGvdcUtS",
+    "agentUri": "https://raw.githubusercontent.com/dongjiayu65-coder/agentsettle-concordium/main/cards/seller-agent.json",
+    "registerTx": "48db92ace801299e763b646b6f04f618e46c8cb2a1d203e34f49e7388fed9f5a",
+    "pass1CardSha256": "af57c6a7cb800cfdf612a33980f895e837c4e86da22cbaf7ab4fac6bb5965415",
+    "pass": 2,
+    "setAgentUriTx": "be01578028544d67e4fdb63cfb7ceeff59e986d24ff18dc74239316a3d41f226",
+    "cardFile": "cards/seller-agent.json",
+    "cardSha256": "996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2"
+  }
+}

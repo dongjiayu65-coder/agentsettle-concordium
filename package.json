@@ -1,0 +1,22 @@
+{
+  "name": "agentsettle-concordium",
+  "version": "1.0.0",
+  "description": "Trusted agent-to-agent settlement on Concordium testnet: CIS-8004 verified badges + x402 PLT payments + SpendGuard policy. Concordium Trusted Agents Hackathon (Encode Club).",
+  "main": "index.js",
+  "scripts": {
+    "demo-loop": "node app/demo-loop.mjs",
+    "live-trusted": "node scripts/live-trusted.mjs",
+    "live-untrusted": "node scripts/live-untrusted.mjs",
+    "register-agents": "node scripts/register-agents.mjs",
+    "demo-page": "node demo/generate.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@scure/bip39": "^2.4.0",
+    "@x402/concordium": "^2.33.0",
+    "@x402/core": "^2.33.0"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "untrusted-negative",
+  "asset": "CCD",
+  "rogue": "4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV",
+  "seller": "3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah",
+  "outcome": "POLICY",
+  "refusedAsPolicy": true,
+  "trace": [
+    "402 challenge (ask): 100000 CCD -> 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah",
+    "seller badge: indexer: 1 registration(s) for 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah: token(s) 1919",
+    "seller badge: registered: token 1919 badge JyP9WHS61shsbLGvdcUtS owner 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah status Active",
+    "seller badge: card fetch failed (HTTP 404); served identical bytes from local repo mirror /home/hatch/workspace/concordium-hackathon/cards/seller-agent.json (transport fallback — hash check below is against the on-chain anchor)",
+    "seller badge: card sha256 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2 == on-chain metadata_hash 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2",
+    "seller badge: valid (token 1919, JyP9WHS61shsbLGvdcUtS)",
+    "SpendGuard: ok",
+    "seller did not deliver: HTTP 402 {\"x402Version\":2,\"error\":\"counterparty badge check failed\",\"paymentId\":\"ef69166d142445f12ed28c57de567c0e9fd2b723eb36fdc448055297e02847c7\",\"decision\":{\"ok\":false,\"outcomeClass\":\"POLICY\",\"trace\":[\"count",
+    "counterparty badge check for payer 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV: FAILED — not registered in CIS-8004 Agent Registry",
+    "badge: indexer: no registration for 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV",
+    "badge: no CIS-8004 registration found for 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV",
+    "refused before facilitator verify: no settlement attempted, no delivery"
+  ],
+  "sellerEntry": {
+    "status": "POLICY",
+    "settle": null,
+    "decision": {
+      "ok": false,
+      "outcomeClass": "POLICY",
+      "trace": [
+        "counterparty badge check for payer 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV: FAILED — not registered in CIS-8004 Agent Registry",
+        "badge: indexer: no registration for 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV",
+        "badge: no CIS-8004 registration found for 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV",
+        "refused before facilitator verify: no settlement attempted, no delivery"
+      ]
+    }
+  },
+  "before": {
+    "label": "before",
+    "rogue": {
+      "ccdMicro": "20000000000",
+      "nonce": "1"
+    },
+    "seller": {
+      "ccdMicro": "19949089524",
+      "nonce": "3"
+    }
+  },
+  "after": {
+    "label": "after",
+    "rogue": {
+      "ccdMicro": "20000000000",
+      "nonce": "1"
+    },
+    "seller": {
+      "ccdMicro": "19949089524",
+      "nonce": "3"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+*.env
+facilitator.env
+# Secret material must never be committed (it lives outside this repo in a
+# mode-600 store; these patterns are belt-and-braces):
+*wallet-recovery-phrase*
+*credential-randomness*
+*identity-object*
+*.key
+.DS_Store

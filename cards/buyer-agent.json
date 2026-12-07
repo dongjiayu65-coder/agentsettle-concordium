@@ -1,0 +1,90 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "AgentSettle Buyer Agent",
+  "description": "Buys dataset access from other agents over x402 on Concordium testnet. SpendGuard-capped (per-payment and daily limits, payee allowlist) and verifies the seller’s CIS-8004 badge before paying.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "AgentSettle-Concordium",
+    "url": "https://github.com/dongjiayu65-coder"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://raw.githubusercontent.com/dongjiayu65-coder/agentsettle-concordium/main/cards/buyer-agent.json",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9WGLc5rCwmD3EQMjZ5",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM"
+          },
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9WGLc5rCwmD3EQMjZ5",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "buy-dataset-access",
+      "name": "Buy dataset access",
+      "description": "Negotiates a price, passes SpendGuard policy checks, and pays over x402 with a sponsored transaction.",
+      "tags": [
+        "x402",
+        "payments",
+        "dataset"
+      ]
+    },
+    {
+      "id": "verify-counterparty-badge",
+      "name": "Verify counterparty badge",
+      "description": "Resolves a seller’s CIS-8004 badge on-chain (registration, Active status, Agent Card hash) before paying it.",
+      "tags": [
+        "identity",
+        "cis-8004",
+        "verification"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "A2A",
+      "endpoint": "https://raw.githubusercontent.com/dongjiayu65-coder/agentsettle-concordium/main/cards/buyer-agent.json",
+      "version": "1.0"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1918,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

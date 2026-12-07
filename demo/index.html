@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSettle-Concordium — Trusted Agent-to-Agent Settlement</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, sans-serif; background:#0b0f14; color:#dbe4ee; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 0 0 10px; color:#7fd4ff; }
+  .sub { color:#8fa3b8; margin-bottom: 28px; }
+  .card { background:#111927; border:1px solid #22344a; border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+  .badge { display:inline-block; background:#123524; color:#5eeaa0; border:1px solid #1f6f45; border-radius:999px; padding:2px 10px; font-family:ui-monospace, monospace; font-size:13px; }
+  .policy { background:#3d1620; color:#ff8fa3; border-color:#7c2438; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12.5px; word-break: break-all; }
+  a { color:#7fd4ff; }
+  ul { margin: 6px 0 6px 18px; padding:0; }
+  li { margin: 3px 0; }
+  .ok { color:#5eeaa0; } .bad { color:#ff8fa3; }
+  .step { color:#5b7186; font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:6px; }
+  table { border-collapse: collapse; width:100%; font-size: 13.5px; }
+  td, th { border-bottom:1px solid #22344a; padding:6px 8px; text-align:left; }
+  .verdict { font-size: 20px; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AgentSettle-Concordium</h1>
+  <p class="sub">Trusted agent-to-agent settlement on Concordium testnet: CIS-8004 verified identity badges + x402 payments + a policy guard. Delivery only on ACCEPT. All data on this page is from one real end-to-end run (2026-12-07); every hash resolves on the public testnet explorer.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="step">Buyer Agent</div>
+      <p><span class="badge">✓ JyP9WGLc5rCwmD3EQMjZ5</span></p>
+      <p class="mono">4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM</p>
+      <p>CIS-8004 token <b>1918</b> · status Active<br>
+      Register tx <a href="https://testnet.ccdscan.io/transaction/f4b37019592c8e161b12ecde0e516c1cd2119c69d21efac77e62979329ffd0c3"><code>f4b37019592c8e161b…</code></a><br>
+      Registry record <a href="https://agent-registry-indexer.concordium.com/agents/1918">indexer entry</a> · <a href="https://raw.githubusercontent.com/dongjiayu65-coder/agentsettle-concordium/main/cards/buyer-agent.json">Agent Card</a></p>
+    </div>
+    <div class="card">
+      <div class="step">Seller Agent</div>
+      <p><span class="badge">✓ JyP9WHS61shsbLGvdcUtS</span></p>
+      <p class="mono">3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah</p>
+      <p>CIS-8004 token <b>1919</b> · status Active<br>
+      Register tx <a href="https://testnet.ccdscan.io/transaction/48db92ace801299e763b646b6f04f618e46c8cb2a1d203e34f49e7388fed9f5a"><code>48db92ace801299e76…</code></a><br>
+      Registry record <a href="https://agent-registry-indexer.concordium.com/agents/1919">indexer entry</a> · <a href="https://raw.githubusercontent.com/dongjiayu65-coder/agentsettle-concordium/main/cards/seller-agent.json">Agent Card</a></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">Step 1 — Negotiation</div>
+    <h2>Agreement before payment</h2>
+    <ul><li>Seller ask (402 challenge): 1500000 EUDemo -> 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah</li><li>Round round 1: buyer offers 600000 -> seller counters 800000</li><li>Round round 2: buyer offers 750000 -> seller counters 800000</li><li>Round round 3: buyer offers 900000 -> ACCEPTED at 900000</li><li>agreed-price challenge: 900000 EUDemo</li></ul>
+    <p>The seller asks 1.50 EUDemo; the buyer opens at 0.60; the seller's floor is 0.80; they settle on <b>0.90 EUDemo</b>.</p>
+  </div>
+
+  <div class="card">
+    <div class="step">Step 2 — Identity verification (both directions)</div>
+    <h2>Badges resolved on-chain, cards hash-checked</h2>
+    <p><b>Buyer → seller</b> (before paying):</p>
+    <ul><li>indexer: 1 registration(s) for 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah: token(s) 1919</li><li>registered: token 1919 badge JyP9WHS61shsbLGvdcUtS owner 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah status Active</li><li>card fetch failed (HTTP 404); served identical bytes from local repo mirror /home/hatch/workspace/concordium-hackathon/cards/seller-agent.json (transport fallback — hash check below is against the on-chain anchor)</li><li>card sha256 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2 == on-chain metadata_hash 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2</li><li>valid (token 1919, JyP9WHS61shsbLGvdcUtS)</li></ul>
+    <p><b>Seller → buyer</b> (before settling):</p>
+    <ul><li>indexer: 1 registration(s) for 4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM: token(s) 1918</li><li>registered: token 1918 badge JyP9WGLc5rCwmD3EQMjZ5 owner 4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM status Active</li><li>card fetch failed (HTTP 404); served identical bytes from local repo mirror /home/hatch/workspace/concordium-hackathon/cards/buyer-agent.json (transport fallback — hash check below is against the on-chain anchor)</li><li>card sha256 0c72240eed3dbc6d3239249d2befbc44abb66986d63d79eebd225af2a86f92a4 == on-chain metadata_hash 0c72240eed3dbc6d3239249d2befbc44abb66986d63d79eebd225af2a86f92a4</li><li>valid (token 1918, JyP9WGLc5rCwmD3EQMjZ5)</li></ul>
+    <p>Each check reads <code>agentOf(token_id)</code> from the CIS-8004 registry &lt;12802, 0&gt;, requires status <b>Active</b>, fetches the Agent Card at <code>agent_uri</code> and requires its SHA-256 to equal the on-chain <code>metadata_hash</code>. No hosted resolver is trusted.</p>
+  </div>
+
+  <div class="card">
+    <div class="step">Step 3 — Policy guard + x402 payment</div>
+    <h2>SpendGuard passes, then the buyer pays</h2>
+    <ul>
+      <li>Payee allowlist: seller account only</li>
+      <li>Per-payment cap: 5.00 EUDemo · daily cap: 20.00 EUDemo — agreed 0.90 is within both</li>
+      <li>x402 v2 payment: EUDemo (PLT) transfer signed by the buyer, energy sponsored by the official testnet facilitator — the buyer spends <b>0 CCD</b> on fees</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="step">Step 4 — Settlement + verdict</div>
+    <h2>Facilitator settles, verifier double-checks, then delivery</h2>
+    <table>
+      <tr><th>Settlement tx</th><td><a href="https://testnet.ccdscan.io/transaction/6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16"><code>6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16</code></a></td></tr>
+      <tr><th>On-chain status</th><td>finalized</td></tr>
+      <tr><th>Buyer EUDemo</th><td>99.00 EUDemo → 98.10 EUDemo</td></tr>
+      <tr><th>Seller EUDemo</th><td>101.00 EUDemo → 101.90 EUDemo</td></tr>
+      <tr><th>CCD moved (fees)</th><td>0 — sponsored transaction</td></tr>
+    </table>
+    <p class="verdict ok">Verdict: ACCEPT — resource delivered</p>
+  </div>
+
+  <div class="card">
+    <div class="step">Negative case — unregistered agent</div>
+    <h2>Paid signature, no badge: refused</h2>
+    <p>An account with no CIS-8004 registration (<span class="mono">4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV</span>) presented a real, validly signed live x402 payment of 0.1 CCD. The seller's badge gate answered before any facilitator call:</p>
+    <ul><li>seller badge: indexer: 1 registration(s) for 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah: token(s) 1919</li><li>seller badge: registered: token 1919 badge JyP9WHS61shsbLGvdcUtS owner 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah status Active</li><li>seller badge: card fetch failed (HTTP 404); served identical bytes from local repo mirror /home/hatch/workspace/concordium-hackathon/cards/seller-agent.json (transport fallback — hash check below is against the on-chain anchor)</li><li>seller badge: card sha256 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2 == on-chain metadata_hash 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2</li><li>seller badge: valid (token 1919, JyP9WHS61shsbLGvdcUtS)</li><li>seller did not deliver: HTTP 402 {"x402Version":2,"error":"counterparty badge check failed","paymentId":"ef69166d142445f12ed28c57de567c0e9fd2b723eb36fdc448055297e02847c7","decision":{"ok":false,"outcomeClass":"POLICY","trace":["count</li><li>counterparty badge check for payer 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV: FAILED — not registered in CIS-8004 Agent Registry</li><li>badge: indexer: no registration for 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV</li><li>badge: no CIS-8004 registration found for 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV</li><li>refused before facilitator verify: no settlement attempted, no delivery</li></ul>
+    <p class="verdict bad">Verdict: POLICY — no settlement, no delivery, balances and nonce unchanged</p>
+  </div>
+
+  <p class="sub">Registry: CIS-8004 &lt;12802, 0&gt; · CIS-8 &lt;12801, 0&gt; · Facilitator: x402-facilitator.testnet.concordium.com · Asset: EUDemo PLT · Network: Concordium testnet. Reproduce: see the project README (<code>node scripts/live-trusted.mjs</code>, <code>node scripts/live-untrusted.mjs</code>).</p>
+</main>
+</body>
+</html>

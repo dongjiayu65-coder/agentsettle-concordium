@@ -1,0 +1,76 @@
+{
+  "kind": "trusted-e2e",
+  "asset": "EUDemo",
+  "buyer": {
+    "address": "4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM",
+    "badge": "JyP9WGLc5rCwmD3EQMjZ5",
+    "badgeCaip19": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9WGLc5rCwmD3EQMjZ5",
+    "tokenId": "1918"
+  },
+  "seller": {
+    "address": "3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah",
+    "badge": "JyP9WHS61shsbLGvdcUtS",
+    "badgeCaip19": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9WHS61shsbLGvdcUtS",
+    "tokenId": "1919"
+  },
+  "outcome": "ACCEPT",
+  "trace": [
+    "402 challenge (ask): 1500000 EUDemo -> 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah",
+    "negotiation round 1: buyer offers 600000 -> seller counters 800000",
+    "negotiation round 2: buyer offers 750000 -> seller counters 800000",
+    "negotiation round 3: buyer offers 900000 -> ACCEPTED at 900000",
+    "agreed-price challenge: 900000 EUDemo",
+    "seller badge: indexer: 1 registration(s) for 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah: token(s) 1919",
+    "seller badge: registered: token 1919 badge JyP9WHS61shsbLGvdcUtS owner 3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah status Active",
+    "seller badge: card fetch failed (HTTP 404); served identical bytes from local repo mirror /home/hatch/workspace/concordium-hackathon/cards/seller-agent.json (transport fallback — hash check below is against the on-chain anchor)",
+    "seller badge: card sha256 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2 == on-chain metadata_hash 996f0411f5385a0f90f748fa2602b1b4006a28275e26f402196e54b4f2a01ea2",
+    "seller badge: valid (token 1919, JyP9WHS61shsbLGvdcUtS)",
+    "SpendGuard: ok",
+    "delivered: dataset-access-granted (paymentId 00484bdce9175021dc6f85a1fd9c1fc6b472effdb11664067bfbfc402a755ae0)",
+    "badge: indexer: 1 registration(s) for 4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM: token(s) 1918",
+    "badge: registered: token 1918 badge JyP9WGLc5rCwmD3EQMjZ5 owner 4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM status Active",
+    "badge: card fetch failed (HTTP 404); served identical bytes from local repo mirror /home/hatch/workspace/concordium-hackathon/cards/buyer-agent.json (transport fallback — hash check below is against the on-chain anchor)",
+    "badge: card sha256 0c72240eed3dbc6d3239249d2befbc44abb66986d63d79eebd225af2a86f92a4 == on-chain metadata_hash 0c72240eed3dbc6d3239249d2befbc44abb66986d63d79eebd225af2a86f92a4",
+    "badge: valid (token 1918, JyP9WGLc5rCwmD3EQMjZ5)",
+    "facilitator /verify: valid",
+    "facilitator /settle: tx 6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16"
+  ],
+  "sellerDecisionTrace": [
+    "badge: indexer: 1 registration(s) for 4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM: token(s) 1918",
+    "badge: registered: token 1918 badge JyP9WGLc5rCwmD3EQMjZ5 owner 4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM status Active",
+    "badge: card fetch failed (HTTP 404); served identical bytes from local repo mirror /home/hatch/workspace/concordium-hackathon/cards/buyer-agent.json (transport fallback — hash check below is against the on-chain anchor)",
+    "badge: card sha256 0c72240eed3dbc6d3239249d2befbc44abb66986d63d79eebd225af2a86f92a4 == on-chain metadata_hash 0c72240eed3dbc6d3239249d2befbc44abb66986d63d79eebd225af2a86f92a4",
+    "badge: valid (token 1918, JyP9WGLc5rCwmD3EQMjZ5)",
+    "facilitator /verify: valid",
+    "facilitator /settle: tx 6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16"
+  ],
+  "paymentId": "00484bdce9175021dc6f85a1fd9c1fc6b472effdb11664067bfbfc402a755ae0",
+  "settleTx": "6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16",
+  "settleStatus": "finalized",
+  "before": {
+    "label": "before",
+    "buyer": {
+      "ccdMicro": "19938706602",
+      "nonce": "6",
+      "EUDemo": "99000000"
+    },
+    "seller": {
+      "ccdMicro": "19949089524",
+      "nonce": "3",
+      "EUDemo": "101000000"
+    }
+  },
+  "after": {
+    "label": "after",
+    "buyer": {
+      "ccdMicro": "19938706602",
+      "nonce": "7",
+      "EUDemo": "98100000"
+    },
+    "seller": {
+      "ccdMicro": "19949089524",
+      "nonce": "3",
+      "EUDemo": "101900000"
+    }
+  }
+}
