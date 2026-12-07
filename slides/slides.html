@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentSettle-Concordium — Slides</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0b0f14; }
+  body { font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif; color: #dbe4ee; }
+  .slide { width: 1920px; height: 1080px; padding: 76px 96px; page-break-after: always; overflow: hidden; position: relative; background: #0b0f14; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 25px; letter-spacing: 4px; text-transform: uppercase; color: #4cc38a; font-weight: bold; margin-bottom: 26px; }
+  h1 { font-size: 96px; line-height: 1.08; color: #f2f7fc; }
+  h2 { font-size: 62px; line-height: 1.15; color: #f2f7fc; margin-bottom: 34px; }
+  p, li { font-size: 31px; line-height: 1.5; color: #b9c9da; }
+  .muted { color: #8fa3b8; }
+  .accent { color: #4cc38a; }
+  .red { color: #ff7a72; }
+  .mono { font-family: "DejaVu Sans Mono", monospace; }
+  a { color: #6cb8ff; text-decoration: none; }
+  .pagenum { position: absolute; right: 96px; bottom: 54px; font-size: 22px; color: #5b7189; }
+  .foot { position: absolute; left: 96px; bottom: 54px; font-size: 22px; color: #5b7189; }
+
+  /* Slide 1 */
+  .title-wrap { margin-top: 170px; }
+  .tagline { font-size: 40px; line-height: 1.45; color: #b9c9da; margin-top: 46px; max-width: 1560px; }
+  .team { margin-top: 74px; font-size: 30px; color: #8fa3b8; }
+  .team b { color: #dbe4ee; }
+
+  /* Slide 2 */
+  .bigquote { font-size: 74px; line-height: 1.3; color: #f2f7fc; margin-top: 90px; max-width: 1640px; }
+  .support { font-size: 34px; color: #8fa3b8; margin-top: 44px; max-width: 1500px; line-height: 1.5; }
+  .chips { display: flex; gap: 28px; margin-top: 96px; }
+  .chip { flex: 1; background: #111927; border: 1px solid #22314a; border-radius: 16px; padding: 34px 36px; font-size: 29px; line-height: 1.45; color: #b9c9da; }
+  .chip b { color: #f2f7fc; display: block; margin-bottom: 10px; font-size: 30px; }
+
+  /* Slide 3 */
+  .pipe { display: flex; align-items: stretch; gap: 0; margin-top: 92px; }
+  .step { flex: 1; background: #111927; border: 1px solid #22314a; border-radius: 16px; padding: 34px 28px; }
+  .step .n { font-size: 24px; color: #4cc38a; font-weight: bold; letter-spacing: 2px; }
+  .step h3 { font-size: 37px; color: #f2f7fc; margin: 14px 0 16px; }
+  .step p { font-size: 26px; line-height: 1.45; }
+  .arrow { align-self: center; font-size: 44px; color: #4cc38a; padding: 0 13px; }
+  .pipe-note { margin-top: 70px; font-size: 31px; color: #8fa3b8; }
+  .pipe-note b { color: #dbe4ee; }
+
+  /* Slide 4 */
+  .cols { display: flex; gap: 36px; margin-top: 26px; }
+  .col { flex: 1; border-radius: 18px; padding: 42px 44px; }
+  .col.good { background: #0e2018; border: 1px solid #1f5c3d; }
+  .col.bad { background: #220f14; border: 1px solid #5c2430; }
+  .col h3 { font-size: 40px; color: #f2f7fc; margin-bottom: 8px; }
+  .col .addr { font-size: 24px; color: #8fa3b8; margin-bottom: 30px; word-break: break-all; }
+  .col ul { list-style: none; }
+  .col li { font-size: 30px; line-height: 1.42; padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.07); color: #c8d6e4; }
+  .col li:first-child { border-top: none; }
+
+  /* Slide 5 */
+  .panel { background: #111927; border: 1px solid #22314a; border-radius: 18px; padding: 40px 46px; margin-top: 30px; }
+  .panel h3 { font-size: 40px; color: #f2f7fc; margin-bottom: 20px; }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: 18px 0 22px; }
+  .fbox { background: #0d1522; border: 1px solid #2b405f; border-radius: 10px; padding: 14px 20px; font-size: 26px; color: #dbe4ee; }
+  .farrow { font-size: 30px; color: #4cc38a; }
+  .panel p { font-size: 29px; }
+
+  /* Slide 6 */
+  .ev { margin-top: 10px; }
+  .evrow { display: flex; padding: 25px 0; border-top: 1px solid #1c2a3f; align-items: baseline; }
+  .evrow:first-child { border-top: none; }
+  .evlabel { width: 560px; flex-shrink: 0; font-size: 30px; color: #f2f7fc; font-weight: bold; }
+  .evlabel span { display: block; font-weight: normal; font-size: 25px; color: #8fa3b8; margin-top: 4px; }
+  .evlink { font-size: 26px; word-break: break-all; line-height: 1.4; }
+
+  /* Slide 7 */
+  .bullets { list-style: none; margin-top: 8px; }
+  .bullets li { padding: 21px 0; border-top: 1px solid #1c2a3f; font-size: 30px; line-height: 1.45; }
+  .bullets li:first-child { border-top: none; }
+  .bullets b { color: #f2f7fc; }
+
+  /* Slide 8 */
+  .close-wrap { margin-top: 190px; text-align: left; }
+  .closeline { font-size: 66px; line-height: 1.35; color: #f2f7fc; max-width: 1620px; }
+  .close-links { margin-top: 84px; font-size: 30px; line-height: 1.9; color: #8fa3b8; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Title -->
+<section class="slide">
+  <div class="title-wrap">
+    <div class="kicker">Concordium Trusted Agents Hackathon · Encode Club</div>
+    <h1>AgentSettle-Concordium</h1>
+    <p class="tagline">No badge, no deal: agent-to-agent payments on Concordium that settle in EUDemo via x402 — but deliver only when both sides prove a Verified by Concordium identity.</p>
+    <p class="team">Team <b>AgentSettle-Concordium</b> &nbsp;·&nbsp; All evidence live on Concordium testnet</p>
+  </div>
+  <div class="pagenum">1 / 8</div>
+</section>
+
+<!-- 2 · The Problem -->
+<section class="slide">
+  <div class="kicker">The Problem</div>
+  <p class="bigquote">Agents can already pay each other. Neither side can prove who's on the other end.</p>
+  <p class="support">Every agent-to-agent payment today is a leap of faith in an anonymous counterparty.</p>
+  <div class="chips">
+    <div class="chip"><b>A funded wallet</b>proves funds — not identity.</div>
+    <div class="chip"><b>A valid signature</b>proves a key — not who stands behind it.</div>
+    <div class="chip"><b>A payment rail</b>moves money — it does not create trust.</div>
+  </div>
+  <div class="pagenum">2 / 8</div>
+</section>
+
+<!-- 3 · What We Built -->
+<section class="slide">
+  <div class="kicker">What We Built</div>
+  <h2>Two agents trade dataset access — trust checked before money moves</h2>
+  <div class="pipe">
+    <div class="step"><div class="n">STEP 1</div><h3>Negotiate</h3><p>Seller asks <b>1.50</b> → buyer counters <b>0.60</b> → agree <b>0.90 EUDemo</b> over /negotiate</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">STEP 2</div><h3>Verify</h3><p>Mutual CIS-8004 badge check — buyer ↔ seller, both directions, on-chain</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">STEP 3</div><h3>Guard</h3><p>SpendGuard policy: payee allowlist · ≤ 5 EUDemo / payment · ≤ 20 EUDemo / day</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">STEP 4</div><h3>Settle</h3><p>x402 v2 via the official testnet facilitator · EUDemo PLT · sponsored tx · 0 CCD gas</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">STEP 5</div><h3>Verdict</h3><p>Independent verifier needs settlement + badge legs → ACCEPT → delivery released</p></div>
+  </div>
+  <p class="pipe-note">Agreement comes <b>before</b> any payment — and delivery comes only <b>after</b> both legs verify.</p>
+  <div class="pagenum">3 / 8</div>
+</section>
+
+<!-- 4 · The Refusal Case -->
+<section class="slide">
+  <div class="kicker">The Refusal Case</div>
+  <h2>Same resource. Two buyers. Opposite outcomes.</h2>
+  <div class="cols">
+    <div class="col good">
+      <h3><span class="accent">✓</span> Registered agent — buyer</h3>
+      <div class="addr mono">CIS-8004 token 1918 · 4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM</div>
+      <ul>
+        <li>Badge verified: owner match · status Active · card SHA-256 = on-chain hash</li>
+        <li>Negotiated 1.50 → 0.60 → <b>0.90 EUDemo</b></li>
+        <li>Paid 0.90 EUDemo — settlement finalized on testnet</li>
+        <li>Verdict <b>ACCEPT</b> → resource delivered</li>
+      </ul>
+    </div>
+    <div class="col bad">
+      <h3><span class="red">✗</span> Unregistered account</h3>
+      <div class="addr mono">No CIS-8004 registration · 4hcwVNE5ZuyWndScxbkjdsJDQafbvjtkzGtLpFBEdL2kCkMYuV</div>
+      <ul>
+        <li>Funded account, valid signature — but no badge</li>
+        <li><b>REFUSED</b> as POLICY by the seller's badge gate</li>
+        <li>Refused <b>before</b> any facilitator call</li>
+        <li>No settlement · no delivery · balances &amp; nonces unchanged</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pagenum">4 / 8</div>
+</section>
+
+<!-- 5 · Identity Layer -->
+<section class="slide">
+  <div class="kicker">Identity Layer</div>
+  <h2>Real identity underneath — proven, never revealed</h2>
+  <div class="panel">
+    <h3>Concordium ID — attribute proof</h3>
+    <div class="flow">
+      <span class="fbox">Agent account = credential of a Concordium testnet identity</span><span class="farrow">→</span>
+      <span class="fbox">Verifiable presentation to the official verifier</span><span class="farrow">→</span>
+      <span class="fbox">EUDemo claim granted</span>
+    </div>
+    <p>To claim the EUDemo settlement asset, each agent proved an identity attribute — <b class="accent">EU nationality: proven</b> — while the identity behind it was <b>never revealed</b>.</p>
+  </div>
+  <div class="panel">
+    <h3>CIS-8004 badge — trustless verification</h3>
+    <div class="flow">
+      <span class="fbox mono">agentOf(token_id) read from the node</span><span class="farrow">→</span>
+      <span class="fbox">owner = payee?</span><span class="farrow">→</span>
+      <span class="fbox">status = Active?</span><span class="farrow">→</span>
+      <span class="fbox">card SHA-256 = metadata_hash?</span>
+    </div>
+    <p>Run by <b>both</b> agents on <b>each other</b> before any payment is built — a mutual gate, not a one-way KYC stamp. Registry: CIS-8004 <span class="mono">&lt;12802, 0&gt;</span> on testnet.</p>
+  </div>
+  <div class="pagenum">5 / 8</div>
+</section>
+
+<!-- 6 · Live Evidence -->
+<section class="slide">
+  <div class="kicker">Live Evidence</div>
+  <h2>Every claim below is one click from the chain</h2>
+  <div class="ev">
+    <div class="evrow"><div class="evlabel">Settlement tx<span>0.90 EUDemo · finalized</span></div><a class="evlink mono" href="https://testnet.ccdscan.io/transaction/6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16">testnet.ccdscan.io/transaction/6dd59f63…fcaee16</a></div>
+    <div class="evrow"><div class="evlabel">Buyer agent<span>CIS-8004 token 1918</span></div><a class="evlink mono" href="https://agent-registry-indexer.concordium.com/agents/1918">agent-registry-indexer.concordium.com/agents/1918</a></div>
+    <div class="evrow"><div class="evlabel">Seller agent<span>CIS-8004 token 1919</span></div><a class="evlink mono" href="https://agent-registry-indexer.concordium.com/agents/1919">agent-registry-indexer.concordium.com/agents/1919</a></div>
+    <div class="evrow"><div class="evlabel">Registration txs<span>buyer / seller badge minting</span></div><div class="evlink mono"><a href="https://testnet.ccdscan.io/transaction/f4b37019592c8e161b12ecde0e516c1cd2119c69d21efac77e62979329ffd0c3">buyer f4b37019…ffd0c3</a> &nbsp;·&nbsp; <a href="https://testnet.ccdscan.io/transaction/48db92ace801299e763b646b6f04f618e46c8cb2a1d203e34f49e7388fed9f5a">seller 48db92ac…9f5a</a></div></div>
+    <div class="evrow"><div class="evlabel">Live demo page<span>full run evidence, step by step</span></div><a class="evlink mono" href="https://dongjiayu65-coder.github.io/agentsettle-concordium/">dongjiayu65-coder.github.io/agentsettle-concordium</a></div>
+    <div class="evrow"><div class="evlabel">Code + demo video<span>open source · 2:40 walkthrough</span></div><div class="evlink mono"><a href="https://github.com/dongjiayu65-coder/agentsettle-concordium">github.com/dongjiayu65-coder/agentsettle-concordium</a> &nbsp;·&nbsp; <a href="https://youtu.be/zNWvFJ2sAMI">youtu.be/zNWvFJ2sAMI</a></div></div>
+  </div>
+  <div class="pagenum">6 / 8</div>
+</section>
+
+<!-- 7 · Path to Mainnet -->
+<section class="slide">
+  <div class="kicker">Path to Mainnet</div>
+  <h2>Same flow, production rails</h2>
+  <ul class="bullets">
+    <li><b>Identity</b> — swap the testnet identity provider for a mainnet IDP; the verification logic does not change.</li>
+    <li><b>Registry</b> — register both agents on the mainnet Agent Registry at <span class="mono">&lt;10082, 0&gt;</span>, through the identical agentOf / status / metadata-hash flow.</li>
+    <li><b>Settlement</b> — move to the production facilitator, settling in EURQ or VCHF instead of testnet EUDemo.</li>
+    <li><b>Operations</b> — harden Agent Card hosting and SpendGuard configuration: key management, availability guarantees, policy-change audit trail.</li>
+    <li><b>CIS-8</b> — out of scope, by design: native Concordium accounts have no external-chain key to bind; it matters only for cross-chain badge portability.</li>
+    <li><b>Verifier decentralization</b> — move the ACCEPT decision to a verifier contract, or an N-of-M multisig over the settlement and badge evidence.</li>
+  </ul>
+  <div class="pagenum">7 / 8</div>
+</section>
+
+<!-- 8 · Close -->
+<section class="slide">
+  <div class="close-wrap">
+    <div class="kicker">AgentSettle-Concordium</div>
+    <p class="closeline">Payment proves you can pay. The badge proves who's paying. <span class="accent">Only both together unlock delivery.</span></p>
+    <div class="close-links">
+      Code &amp; evidence: <a href="https://github.com/dongjiayu65-coder/agentsettle-concordium">github.com/dongjiayu65-coder/agentsettle-concordium</a><br>
+      Live demo: <a href="https://dongjiayu65-coder.github.io/agentsettle-concordium/">dongjiayu65-coder.github.io/agentsettle-concordium</a> &nbsp;·&nbsp; Video: <a href="https://youtu.be/zNWvFJ2sAMI">youtu.be/zNWvFJ2sAMI</a>
+    </div>
+  </div>
+  <div class="pagenum">8 / 8</div>
+</section>
+
+</body>
+</html>
