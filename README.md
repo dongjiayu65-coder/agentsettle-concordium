@@ -24,7 +24,7 @@ required.
    `4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM` (buyer) and
    `3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah` (seller).
 2. **The settlement really happened.** Open the
-   [settlement transaction](https://testnet.ccdscan.io/transaction/6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16)
+   [settlement transaction](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16)
    on CCDScan. *Expect:* **Finalized**, a **0.90 EUDemo** transfer from buyer
    to seller, submitted as a **sponsored** transaction (the agents spent
    0 CCD on energy).
@@ -54,7 +54,7 @@ required.
 | Seller agent | `3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah` — CIS-8004 token **1919**, badge `JyP9WHS61shsbLGvdcUtS` |
 | Registry | CIS-8004 `<12802, 0>` · CIS-8 `<12801, 0>` (Concordium testnet) |
 | Settlement | EUDemo PLT via the official facilitator `x402-facilitator.testnet.concordium.com` (x402 v2, sponsored transactions — agents spend 0 CCD on energy) |
-| Trusted run | Negotiated 1.50 → **0.90 EUDemo**, settlement tx [`6dd59f63…fcaee16`](https://testnet.ccdscan.io/transaction/6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16), finalized, delivered on ACCEPT |
+| Trusted run | Negotiated 1.50 → **0.90 EUDemo**, settlement tx [`6dd59f63…fcaee16`](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=6dd59f63d3007b7b99130cb6c455cab16d20c921bad8f6296fcd9d3b7fcaee16), finalized, delivered on ACCEPT |
 | Negative run | Unregistered funded account with a valid signature → **POLICY** refusal before any facilitator call; no settlement, no delivery, balances unchanged |
 
 Full traces: `scripts/out/trusted-run.json`, `scripts/out/untrusted-run.json`.

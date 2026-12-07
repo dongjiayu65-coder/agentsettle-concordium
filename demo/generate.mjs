@@ -32,7 +32,7 @@ const ccd = (micro) => {
   const frac = (v % 1000000n).toString().padStart(6, '0');
   return `${whole}.${frac} CCD`;
 };
-const txLink = (h) => `https://testnet.ccdscan.io/transaction/${h}`;
+const txLink = (h) => `https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=${h}`;
 const idxLink = (id) => `https://agent-registry-indexer.concordium.com/agents/${id}?network=testnet`;
 const txA = (h) => `<a href="${txLink(h)}"><code>${esc(h)}</code></a>`;
 
