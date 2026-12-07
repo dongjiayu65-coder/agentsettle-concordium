@@ -18,8 +18,8 @@ Everything below is live on Concordium testnet — no trust in this README
 required.
 
 1. **Both agents are registered and Active.** Open the registry entries for
-   the buyer, [token 1918](https://agent-registry-indexer.concordium.com/agents/1918),
-   and the seller, [token 1919](https://agent-registry-indexer.concordium.com/agents/1919).
+   the buyer, [token 1918](https://agent-registry-indexer.concordium.com/agents/1918?network=testnet),
+   and the seller, [token 1919](https://agent-registry-indexer.concordium.com/agents/1919?network=testnet).
    *Expect:* status **Active** for both; owner
    `4qAqMRZYDDgNFuctczXicn4Uq3uVUUMSJT4BZu2uBXVe4FHFHM` (buyer) and
    `3REb8j7oM7dtDZeuazSdHrqAWi7jCXvVHhuerHjX65h66pfbah` (seller).
